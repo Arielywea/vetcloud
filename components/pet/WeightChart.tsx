@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, StyleSheet, LayoutChangeEvent } from 'react-native';
 import { Text } from 'react-native-paper';
 import Svg, { Circle, Line, Path, Polyline, Text as SvgText } from 'react-native-svg';
-import { Weight, LineChart as LineChartIcon, TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
+import { LineChart as LineChartIcon, TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import DisplayText from '../ui/DisplayText';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS, alpha } from '../../constants/tokens';

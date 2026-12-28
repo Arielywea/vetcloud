@@ -5,7 +5,6 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import DisplayText from '../ui/DisplayText';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
-import AvalonIcon from '../icons/AvalonIcon';
 
 export interface WeeklyDay { date: string; day: string; count: number; consultas: number; vacunas: number }
 export interface WeeklySummary {
@@ -18,7 +17,6 @@ interface StatsChartProps {
   days: WeeklyDay[];
   summary: WeeklySummary | null;
   pacientesNuevos: number;
-  hospitalizados: number;
   loading?: boolean;
 }
 
@@ -42,7 +40,7 @@ function Trend({ current, previous }: { current: number; previous: number }) {
   );
 }
 
-export default function StatsChart({ days, summary, pacientesNuevos, hospitalizados, loading }: StatsChartProps) {
+export default function StatsChart({ days, summary, pacientesNuevos, loading }: StatsChartProps) {
   const { colors } = useTheme();
   const max = Math.max(1, ...days.map((d) => d.count));
   const todayIdx = days.length - 1;
@@ -131,7 +129,6 @@ const styles = StyleSheet.create({
   emptyWeek: { fontSize: TYPOGRAPHY.sizes.base, paddingVertical: SPACING.lg },
   subStats: { flexDirection: 'row', flexWrap: 'wrap', paddingTop: SPACING.lg, rowGap: SPACING.md },
   subStat: { flex: 1, minWidth: 72, alignItems: 'center' },
-  divider: { width: 1, alignSelf: 'stretch', marginHorizontal: SPACING.xs },
   subStatValue: { fontSize: 30, lineHeight: 34, fontWeight: '600' },
   subStatLabel: { fontSize: 12, textAlign: 'center', marginTop: 2 },
 });

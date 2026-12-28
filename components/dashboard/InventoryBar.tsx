@@ -5,7 +5,6 @@ import { useRouter } from 'expo-router';
 import { useTheme } from '../../contexts/ThemeContext';
 import DisplayText from '../ui/DisplayText';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
-import AvalonIcon from '../icons/AvalonIcon';
 import DynamicIcon from '../ui/DynamicIcon';
 
 interface InventoryItem {
@@ -91,9 +90,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.sm,
   },
-  headerEmoji: {
-    fontSize: TYPOGRAPHY.sizes.lg,
-  },
   headerTitle: { fontSize: 22, fontWeight: '600' },
   viewAll: {
     fontSize: TYPOGRAPHY.sizes.sm,
@@ -113,9 +109,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.sm,
     marginBottom: SPACING.sm,
-  },
-  itemIcon: {
-    fontSize: TYPOGRAPHY.sizes.md,
   },
   itemLabel: {
     flex: 1,

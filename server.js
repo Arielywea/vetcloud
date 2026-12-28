@@ -1,9 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const { Pool } = require('pg');
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
@@ -48,14 +45,6 @@ app.use(cors({
 app.use(express.json({ limit: '1mb' }));
 app.use((req, res, next) => { if (req.body === undefined) req.body = {}; next(); });
 
-const uploadsDir = path.join(__dirname, 'uploads');
-try {
-  if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-  app.use('/uploads', express.static(uploadsDir));
-} catch (e) {}
-
-const upload = multer({ storage: multer.memoryStorage() });
-
 function sanitizeColumns(allowed, body) {
   const safe = {};
   for (const key of Object.keys(body)) {
@@ -94,7 +83,6 @@ async function rateLimit(key, maxAttempts, windowMs) {
   }
 }
 
-// Accepts DD/MM/AAAA or AAAA-MM-DD; returns ISO date, null for empty, or undefined if invalid
 // Datetime from the client (ISO string or Date-parsable). Returns ISO string,
 // null for empty, or undefined if invalid.
 function parseDateTimeInput(value) {
@@ -134,6 +122,7 @@ function validateFields(body, rules) {
   return null;
 }
 
+// Accepts DD/MM/AAAA or AAAA-MM-DD; returns ISO date, null for empty, or undefined if invalid
 function parseDateInput(value, { allowFuture = false } = {}) {
   if (value === null || value === undefined || String(value).trim() === '') return null;
   const str = String(value).trim();
@@ -654,10 +643,10 @@ app.patch('/auth/profile', authMiddleware, async (req, res) => {
     if (veterinarian_name !== undefined) { fields.push(`veterinarian_name = $${idx}`); values.push(text(veterinarian_name)); idx++; }
     if (clinic_phone !== undefined) { fields.push(`clinic_phone = $${idx}`); values.push(text(clinic_phone)); idx++; }
     if (clinic_address !== undefined) { fields.push(`clinic_address = $${idx}`); values.push(text(clinic_address)); idx++; }
-    if (professional_rut !== undefined) { fields.push(`professional_rut = ${idx}`); values.push(text(professional_rut) ? canonRut(String(professional_rut)) : null); idx++; }
-    if (professional_title !== undefined) { fields.push(`professional_title = ${idx}`); values.push(text(professional_title)); idx++; }
-    if (professional_university !== undefined) { fields.push(`professional_university = ${idx}`); values.push(text(professional_university)); idx++; }
-    if (smtp_email !== undefined) { fields.push(`smtp_email = ${idx}`); values.push(text(smtp_email)); idx++; }
+    if (professional_rut !== undefined) { fields.push(`professional_rut = $${idx}`); values.push(text(professional_rut) ? canonRut(String(professional_rut)) : null); idx++; }
+    if (professional_title !== undefined) { fields.push(`professional_title = $${idx}`); values.push(text(professional_title)); idx++; }
+    if (professional_university !== undefined) { fields.push(`professional_university = $${idx}`); values.push(text(professional_university)); idx++; }
+    if (smtp_email !== undefined) { fields.push(`smtp_email = $${idx}`); values.push(text(smtp_email)); idx++; }
     if (theme_preference !== undefined) { fields.push(`theme_preference = $${idx}`); values.push(theme_preference); idx++; }
     if (color_palette !== undefined) { fields.push(`color_palette = $${idx}`); values.push(color_palette); idx++; }
     if (notification_email_reminders !== undefined) { fields.push(`notification_email_reminders = $${idx}`); values.push(notification_email_reminders); idx++; }
@@ -909,15 +898,7 @@ app.get('/items/medications', async (req, res) => {
     const params = [];
     const conditions = [];
 
-    let orgId = null;
-    const header = req.headers.authorization;
-    if (header && header.startsWith('Bearer ')) {
-      try {
-        const token = header.split(' ')[1];
-        const decoded = jwt.verify(token, JWT_SECRET);
-        orgId = decoded.organizationId || null;
-      } catch {}
-    }
+    const { organizationId: orgId } = optionalAuth(req);
     if (orgId) {
       conditions.push(`(organization_id IS NULL OR organization_id = $${params.length + 1})`);
       params.push(orgId);
@@ -1329,44 +1310,6 @@ app.delete('/items/pets/:id', authMiddleware, async (req, res) => {
     const result = await pool.query('DELETE FROM pets WHERE id = $1 AND user_id = $2 RETURNING id', [req.params.id, req.userId]);
     if (!result.rows.length) return res.status(404).json({ error: 'No se encontró el registro' });
     res.json({ data: null });
-  } catch (err) {
-    logError(req, err);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
-
-// ─── MEDICAL RECORDS ─────────────────────────────────────
-app.get('/items/medical_records', authMiddleware, async (req, res) => {
-  try {
-    let query = 'SELECT mr.* FROM medical_records mr JOIN pets p ON p.id = mr.pet_id WHERE p.user_id = $1';
-    const params = [req.userId];
-    if (req.query.pet_id) {
-      query += ' AND mr.pet_id = $2';
-      params.push(req.query.pet_id);
-    }
-    query += ' ORDER BY mr.date DESC';
-    const result = await pool.query(query, params);
-    res.json({ data: result.rows });
-  } catch (err) {
-    logError(req, err);
-    res.status(500).json({ error: 'Error interno del servidor' });
-  }
-});
-
-app.post('/items/medical_records', authMiddleware, async (req, res) => {
-  try {
-    const refError = await checkRefs(req);
-    if (refError) return res.status(403).json({ error: refError });
-    const r = req.body;
-    const ownerCheck = await pool.query('SELECT id FROM pets WHERE id = $1 AND user_id = $2', [r.pet_id, req.userId]);
-    if (!ownerCheck.rows.length) return res.status(403).json({ error: 'No tienes acceso a esa mascota' });
-    const result = await pool.query(
-      `INSERT INTO medical_records (pet_id, disease_id, date, veterinarian, symptoms, diagnosis, treatment, notes)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-      [r.pet_id, r.disease_id, r.date, r.veterinarian,
-       JSON.stringify(r.symptoms || []), r.diagnosis, r.treatment, r.notes]
-    );
-    res.json({ data: result.rows[0] });
   } catch (err) {
     logError(req, err);
     res.status(500).json({ error: 'Error interno del servidor' });
@@ -2350,7 +2293,7 @@ app.post('/assistant', authMiddleware, async (req, res) => {
       ],
     };
 
-    const { detectIntent, processAssistantMessage } = require('./utils/assistantEngine');
+    const { processAssistantMessage } = require('./utils/assistantEngine');
     const response = await processAssistantMessage(message.trim(), req.userId, pool, diseases, vaccinations);
     res.json({ data: response });
   } catch (err) {
@@ -3898,13 +3841,6 @@ app.delete('/items/anamnesis_forms/:id', authMiddleware, async (req, res) => {
     logError(req, err);
     res.status(500).json({ error: 'Error interno del servidor' });
   }
-});
-
-// ─── FILE UPLOAD ─────────────────────────────────────────
-// NOTE: Client should upload directly to Cloudinary via services/cloudinary.ts
-// This endpoint is kept for backwards compatibility but returns an error
-app.post('/files', authMiddleware, (req, res) => {
-  res.status(501).json({ error: 'Use client-side Cloudinary upload instead (services/cloudinary.ts)' });
 });
 
 if (!process.env.VERCEL_ENV) {

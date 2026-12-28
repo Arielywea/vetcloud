@@ -1,7 +1,6 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
-import { Clock } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import DisplayText from '../ui/DisplayText';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
@@ -36,7 +35,7 @@ export default function ActivityFeed({ items = [] }: ActivityFeedProps) {
           <Text style={[styles.emptyText, { color: colors.textLight }]}>Sin actividad reciente</Text>
         </View>
       ) : (
-        items.map((item, idx) => (
+        items.map((item) => (
           <View
             key={item.id}
             style={[
@@ -73,22 +72,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.sm,
   },
-  headerEmoji: {
-    fontSize: TYPOGRAPHY.sizes.lg,
-  },
   headerTitle: { fontSize: 22, fontWeight: '600' },
   activityRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: SPACING.md,
     gap: SPACING.md,
-  },
-  activityIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: RADIUS.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   activityText: {
     flex: 1,

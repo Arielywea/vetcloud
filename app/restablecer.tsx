@@ -10,7 +10,7 @@ import DisplayText from '../components/ui/DisplayText';
 import VInput from '../components/ui/Input';
 import VButton from '../components/ui/Button';
 import Escutcheon from '../components/icons/Escutcheon';
-import { SPACING, TYPOGRAPHY } from '../constants/tokens';
+import { SPACING } from '../constants/tokens';
 
 // Public page: the link in the recovery email lands here (/restablecer?token=...), with no session.
 

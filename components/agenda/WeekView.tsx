@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
-import { View, StyleSheet, ScrollView, Text, useWindowDimensions, TouchableOpacity, Pressable } from 'react-native';
+import { View, StyleSheet, ScrollView, Text, useWindowDimensions, Pressable } from 'react-native';
 import { Plus } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
-import TimeGrid, { HOUR_HEIGHT, HOURS } from './TimeGrid';
+import { HOUR_HEIGHT, HOURS } from './TimeGrid';
 import type { DragOrigin } from './useDragDrop';
 import AppointmentCard, { AppointmentCardData } from './AppointmentCard';
 import DayHeader from './DayHeader';
@@ -32,7 +32,6 @@ interface WeekViewProps {
   weekDays: Date[];
   appointments: EnrichedAppointment[];
   selectedDate: Date;
-  onDateSelect: (date: Date) => void;
   onAppointmentPress?: (appointment: AppointmentCardData) => void;
   onAppointmentContextMenu?: (appointment: AppointmentCardData, x: number, y: number) => void;
   onStatusChange?: (appointmentId: string, newStatus: string) => void;
@@ -42,7 +41,6 @@ interface WeekViewProps {
   onDragEnd?: () => void;
   dragState?: { isDragging: boolean; appointmentId: string | null; currentTargetDay?: number; currentSnapY?: number };
   loading?: boolean;
-  currentUserId?: string;
   /** Measured width of the container (the app sidebar and agenda sidebar take space too) */
   availableWidth?: number;
 }
@@ -52,24 +50,12 @@ function getApptsForDay(appts: EnrichedAppointment[], date: Date): EnrichedAppoi
   return appts.filter(a => new Date(a.start_time).toDateString() === dateStr);
 }
 
-function getStartHour(appts: EnrichedAppointment[], date: Date): number {
-  const hours = getApptsForDay(appts, date).map(a => new Date(a.start_time).getHours());
-  return hours.length > 0 ? Math.max(6, Math.min(...hours) - 1) : 6;
-}
 
-function getEndHour(appts: EnrichedAppointment[], date: Date): number {
-  const hours = getApptsForDay(appts, date).map(a => {
-    const end = a.end_time ? new Date(a.end_time) : new Date(new Date(a.start_time).getTime() + 45 * 60000);
-    return end.getHours();
-  });
-  return hours.length > 0 ? Math.min(20, Math.max(...hours) + 1) : 19;
-}
 
 export default function WeekView({
   weekDays,
   appointments,
   selectedDate,
-  onDateSelect,
   onAppointmentPress,
   onAppointmentContextMenu,
   onStatusChange,
@@ -79,7 +65,6 @@ export default function WeekView({
   onDragEnd,
   dragState,
   loading,
-  currentUserId,
   availableWidth,
 }: WeekViewProps) {
   const { colors } = useTheme();

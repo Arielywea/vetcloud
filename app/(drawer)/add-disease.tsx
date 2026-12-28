@@ -4,7 +4,6 @@ import { Text, TextInput, SegmentedButtons, Menu, Switch, Dialog, Portal } from 
 import { ChevronDown } from 'lucide-react-native';
 import VButton from '../../components/ui/Button';
 import { useRouter } from 'expo-router';
-import DynamicIcon from '../../components/ui/DynamicIcon';
 import { useTheme } from '../../contexts/ThemeContext';
 import PageHeader from '../../components/ui/PageHeader';
 import { api } from '../../services/directus';

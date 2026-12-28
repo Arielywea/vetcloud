@@ -7,8 +7,8 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS, alpha } from '../../constants/tokens';
 import { APPOINTMENT_TYPE_COLORS } from '../../constants/colors';
 import {
-  X, Calendar, Clock, Stethoscope, User, FileText, Search,
-  ChevronDown, Check, AlertCircle,
+  X, Calendar, Clock, User, FileText, Search,
+  Check, AlertCircle,
 } from 'lucide-react-native';
 import SpeciesIcon from '../ui/SpeciesIcon';
 import { api } from '../../services/directus';
@@ -45,9 +45,6 @@ function formatDateKey(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
-function formatDisplayDate(d: Date): string {
-  return d.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-}
 
 export default function AppointmentCreationModal({
   visible,
@@ -583,9 +580,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  petAvatarEmoji: {
-    fontSize: TYPOGRAPHY.sizes.base,
-  },
   selectedPetName: {
     flex: 1,
     fontSize: TYPOGRAPHY.sizes.sm,
@@ -620,9 +614,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  dropdownAvatarEmoji: {
-    fontSize: TYPOGRAPHY.sizes.lg,
   },
   dropdownInfo: {
     flex: 1,

@@ -32,7 +32,7 @@ function formatDate(iso: string) {
 }
 
 export default function NotesScreen() {
-  const { notes, loading, refresh } = useNotes();
+  const { notes, loading } = useNotes();
   const { colors, onAccentText } = useTheme();
   const { isDesktop } = useResponsive();
   const toast = useToast();

@@ -3,7 +3,7 @@ import { View, StyleSheet, ScrollView, Modal, TouchableOpacity } from 'react-nat
 import { Text } from 'react-native-paper';
 import { X, AlertTriangle } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY, alpha } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY, alpha } from '../../constants/tokens';
 import VBadge from '../ui/Badge';
 import { Medication } from '../../services/directus';
 import { FAMILIA_COLORS, getEspecialidadByKey, stripSpeciesLabel } from '../../constants/medications';

@@ -309,7 +309,6 @@ function ResultRow({ label, value, colors }: { label: string; value: string; col
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: SPACING.xl, paddingBottom: SPACING.xl * 2, maxWidth: 760, width: '100%', alignSelf: 'center' },
-  title: { fontSize: TYPOGRAPHY.sizes['2xl'], marginBottom: SPACING.xl },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.lg },
   choiceRow: { flexDirection: 'row', gap: SPACING.sm, minHeight: 40 },
   inputGroup: { marginBottom: SPACING.lg, minWidth: 220 },

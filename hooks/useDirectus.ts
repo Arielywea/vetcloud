@@ -4,7 +4,6 @@ import {
   onDataChange,
   DirectusDisease,
   DirectusPet,
-  DirectusMedicalRecord,
   DirectusNote,
   DirectusFavorite,
   Appointment,
@@ -368,40 +367,6 @@ export function usePet(id: string | null) {
   };
 
   return { pet, loading, error, updatePet, refresh: fetchPet };
-}
-
-// ─────────────────────────────────────────────────────────
-// Hook: Medical Records
-// ─────────────────────────────────────────────────────────
-
-export function useMedicalRecords(petId?: string) {
-  const [records, setRecords] = useState<DirectusMedicalRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchRecords = useCallback(async (silent: boolean = false) => {
-    if (!silent) setLoading(true);
-    try {
-      const result = await api.medicalRecords.list(petId);
-      setRecords(result as DirectusMedicalRecord[]);
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [petId]);
-
-  useEffect(() => {
-    fetchRecords();
-  }, [fetchRecords]);
-  useRefreshOn(['medical_records'], fetchRecords);
-
-  const addRecord = async (record: Omit<DirectusMedicalRecord, 'id' | 'created_at'>) => {
-    const result = await api.medicalRecords.create(record);
-    return result;
-  };
-
-  return { records, loading, error, addRecord, refresh: fetchRecords };
 }
 
 // ─────────────────────────────────────────────────────────

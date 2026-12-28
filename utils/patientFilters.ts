@@ -6,10 +6,3 @@ export function isActive(pet: DirectusPet): boolean {
   sixMonthsAgo.setMonth(sixMonthsAgo.getMonth() - 6);
   return new Date(pet.last_visit) >= sixMonthsAgo;
 }
-
-export type StatusFilter = 'all' | 'active' | 'inactive';
-
-export function filterByStatus(pets: DirectusPet[], status: StatusFilter): DirectusPet[] {
-  if (status === 'all') return pets;
-  return pets.filter(p => status === 'active' ? isActive(p) : !isActive(p));
-}

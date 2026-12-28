@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, StyleSheet, ScrollView, Text, TouchableOpacity, Pressable } from 'react-native';
+import { View, StyleSheet, ScrollView, Text, Pressable } from 'react-native';
 import { Plus } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { HOUR_HEIGHT, HOURS } from './TimeGrid';
@@ -8,7 +8,7 @@ import AppointmentCard, { AppointmentCardData } from './AppointmentCard';
 import CurrentTimeLine from './CurrentTimeLine';
 import SkeletonLoader from './SkeletonLoader';
 import EmptyState from './EmptyState';
-import { SPACING, TYPOGRAPHY } from '../../constants/tokens';
+import { TYPOGRAPHY } from '../../constants/tokens';
 
 export interface EnrichedAppointment {
   id: string;

@@ -5,7 +5,7 @@ import DynamicIcon from '../ui/DynamicIcon';
 import { DirectusPet } from '../../services/directus';
 import { useTheme } from '../../contexts/ThemeContext';
 import DisplayText from '../ui/DisplayText';
-import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import RoundTableIcon from '../icons/RoundTableIcon';
 
 interface ClinicalHistoryProps {

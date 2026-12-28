@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect, Component, ReactNode } from 'react';
-import { View, StyleSheet, Platform, Text, useWindowDimensions, Pressable, Dimensions } from 'react-native';
+import { View, StyleSheet, Text, Pressable, Dimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useResponsive } from '../../hooks/useResponsive';
@@ -23,7 +23,6 @@ import { useToast } from '../../components/ui/VToast';
 
 // Hooks
 import useAgendaData from '../../components/agenda/useAgendaData';
-import useAgendaLayout from '../../components/agenda/useAgendaLayout';
 import useQuickActions from '../../components/agenda/useQuickActions';
 import useDragDrop from '../../components/agenda/useDragDrop';
 
@@ -72,7 +71,6 @@ function AgendaContent() {
   const router = useRouter();
   const { isMobile, isDesktop, width: screenWidth } = useResponsive();
 
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedDate, setSelectedDate] = useState(new Date());
   // Phones open on the day view: seven columns at 390px crushed every event to "10… Roc…"
   const [viewMode, setViewMode] = useState<ViewMode>(() => (Dimensions.get('window').width < BREAKPOINTS.md ? 'day' : 'week'));
@@ -89,7 +87,6 @@ function AgendaContent() {
 
   const { appointments, allAppointments, loading, error: loadError, summary, veterinarians, refetch, patchLocal } = useAgendaData({
     selectedDate,
-    searchQuery,
     filters,
   });
   const toast = useToast();
@@ -97,11 +94,6 @@ function AgendaContent() {
   const [payment, setPayment] = useState<{ visible: boolean; appointment: any }>({ visible: false, appointment: null });
   // Measured width of the calendar area (screen width minus app sidebar and agenda sidebar)
   const [mainWidth, setMainWidth] = useState<number | undefined>(undefined);
-
-  const { nextAppointment, delayedAppointments, totalGridHeight } = useAgendaLayout({
-    appointments,
-    selectedDate,
-  });
 
   const handleAppointmentPress = useCallback((apt: any) => {
     setDetailModal({ visible: true, appointment: apt });
@@ -251,7 +243,6 @@ function AgendaContent() {
               weekDays={weekDays}
               appointments={appointments}
               selectedDate={selectedDate}
-              onDateSelect={setSelectedDate}
               onAppointmentPress={handleAppointmentPress}
               onAppointmentContextMenu={handleContextMenu}
               onStatusChange={handleStatusChange}
@@ -298,8 +289,6 @@ function AgendaContent() {
               filters={filters}
               onFilterChange={setFilters}
               veterinarians={veterinarians}
-              appointmentTypes={['consulta', 'vacuna', 'cirugia', 'control', 'terreno', 'examenes', 'hospitalizacion']}
-              statuses={['programada', 'confirmada', 'en_espera', 'en_consulta', 'completada', 'cancelada', 'ausente']}
             >
               {summary && (
                 <View style={styles.summaryContainer}>
@@ -383,8 +372,6 @@ function AgendaContent() {
               filters={filters}
               onFilterChange={setFilters}
               veterinarians={veterinarians}
-              appointmentTypes={['consulta', 'vacuna', 'cirugia', 'control', 'terreno', 'examenes', 'hospitalizacion']}
-              statuses={['programada', 'confirmada', 'en_espera', 'en_consulta', 'completada', 'cancelada', 'ausente']}
             >
               {summary && (
                 <View style={styles.summaryContainer}>

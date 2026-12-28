@@ -21,11 +21,10 @@ interface AgendaFilters {
 
 interface UseAgendaDataOptions {
   selectedDate: Date;
-  searchQuery: string;
   filters: AgendaFilters;
 }
 
-export default function useAgendaData({ selectedDate, searchQuery, filters }: UseAgendaDataOptions) {
+export default function useAgendaData({ selectedDate, filters }: UseAgendaDataOptions) {
   const [rawAppointments, setRawAppointments] = useState<Appointment[]>([]);
   const [pets, setPets] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -76,19 +75,6 @@ export default function useAgendaData({ selectedDate, searchQuery, filters }: Us
   const appointments = useMemo(() => {
     let result = enriched;
 
-    // Search filter
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter(
-        (a) =>
-          a.patient_name.toLowerCase().includes(q) ||
-          (a.tutor_phone && a.tutor_phone.includes(q)) ||
-          (a.description && a.description.toLowerCase().includes(q)) ||
-          (a.veterinarian && a.veterinarian.toLowerCase().includes(q)) ||
-          (a.petBreed && a.petBreed.toLowerCase().includes(q))
-      );
-    }
-
     // Type filter
     if (filters.appointmentType && filters.appointmentType !== 'all') {
       result = result.filter((a) => a.appointment_type === filters.appointmentType);
@@ -110,7 +96,7 @@ export default function useAgendaData({ selectedDate, searchQuery, filters }: Us
     }
 
     return result;
-  }, [enriched, searchQuery, filters]);
+  }, [enriched, filters]);
 
   const summary = useMemo(() => {
     const dayAppts = enriched.filter((a) => {

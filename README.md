@@ -138,7 +138,7 @@ Todas las rutas, salvo las públicas, exigen `Authorization: Bearer <token>`. Lo
 | `/appointments`, `/vital-measurements`, `/payments` | Agenda, signos vitales y pagos |
 | `/reports`, `/stats`, `/search` | Reportes, cifras del inicio y búsqueda global |
 | `/public` | Anamnesis del tutor por enlace (sin sesión) |
-| `/files`, `/assistant` | Adjuntos y asistente |
+| `/assistant` | Asistente |
 
 ## Despliegue
 

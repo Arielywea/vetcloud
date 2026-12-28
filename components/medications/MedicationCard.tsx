@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import VCard from '../ui/Card';
 import VBadge from '../ui/Badge';
 import { Medication } from '../../services/directus';
@@ -11,10 +11,9 @@ import { FAMILIA_COLORS, getEspecialidadByKey, stripSpeciesLabel } from '../../c
 interface MedicationCardProps {
   medication: Medication;
   onPress: () => void;
-  index?: number;
 }
 
-export default function MedicationCard({ medication, onPress, index = 0 }: MedicationCardProps) {
+export default function MedicationCard({ medication, onPress }: MedicationCardProps) {
   const { colors } = useTheme();
   const familiaColor = FAMILIA_COLORS[medication.familia || ''] || colors.primary;
 

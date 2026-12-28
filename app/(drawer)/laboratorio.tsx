@@ -15,7 +15,6 @@ import VRefreshControl from '../../components/ui/VRefreshControl';
 import { SkeletonList } from '../../components/ui/Skeleton';
 import { api, DirectusLabExam } from '../../services/directus';
 import { usePets, useRefreshOn } from '../../hooks/useDirectus';
-import DisplayText from '../../components/ui/DisplayText';
 import FormSheet from '../../components/ui/FormSheet';
 import PetPicker from '../../components/pet/PetPicker';
 import { useToast } from '../../components/ui/VToast';
@@ -207,9 +206,6 @@ export default function LaboratorioScreen() {
 
 const styles = StyleSheet.create({
   content: { padding: SPACING.xl, paddingBottom: SPACING['4xl'] },
-  header: { flexDirection: 'row', alignItems: 'flex-start', flexWrap: 'wrap', gap: SPACING.md, marginBottom: SPACING.xl },
-  title: { fontSize: TYPOGRAPHY.sizes['2xl'] },
-  subtitle: { fontSize: TYPOGRAPHY.sizes.md, marginTop: SPACING.xs },
   filterRow: { gap: SPACING.sm, marginBottom: SPACING.xl },
   card: { marginBottom: SPACING.lg },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: SPACING.md, marginBottom: SPACING.md },

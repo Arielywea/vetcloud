@@ -11,7 +11,7 @@ import { AuthProvider, useAuth } from '../hooks/useAuth';
 import { ThemeProvider, useTheme } from '../contexts/ThemeContext';
 import { ToastProvider } from '../components/ui/VToast';
 import { ConfirmProvider } from '../components/ui/ConfirmDialog';
-import { APP_COLORS, APP_COLORS_DARK, getTextOnPrimary } from '../constants/colors';
+import { APP_COLORS_DARK, getTextOnPrimary } from '../constants/colors';
 import LoginScreen from './auth/login';
 import { installWebFonts } from '../utils/webFonts';
 import DynamicIcon from '../components/ui/DynamicIcon';

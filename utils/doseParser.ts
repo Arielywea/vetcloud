@@ -18,7 +18,6 @@ const num = (s: string) => Number(s.replace(',', '.'));
 
 const DOSE_RE = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*(\d+(?:[.,]\d+)?))?\s*(mg|mcg|µg|ug|UI|U|ml)\s*\/\s*kg(?!\s*\/\s*(?:min|h))/i;
 const FREQ_RE = /cada\s*(\d+)(?:\s*-\s*\d+)?\s*h/i;
-const CONC_RE = /(\d+(?:[.,]\d+)?)\s*mg\s*\/\s*ml/i;
 
 export function parseDose(text: string | null | undefined): ParsedDose | null {
   if (!text) return null;
@@ -31,15 +30,6 @@ export function parseDose(text: string | null | undefined): ParsedDose | null {
   const unit: DoseUnit = rawUnit === 'mg' ? 'mg' : rawUnit === 'ml' ? 'ml' : rawUnit.startsWith('u') && rawUnit !== 'ug' ? 'UI' : 'mcg';
   const f = text.match(FREQ_RE);
   return { min, max, unit, everyHours: f ? Number(f[1]) : null, source: text };
-}
-
-/** Concentration in mg/ml from a presentation like "Solución inyectable 20 mg/ml". */
-export function parseConcentration(text: string | null | undefined): number | null {
-  if (!text) return null;
-  const m = text.match(CONC_RE);
-  if (!m) return null;
-  const c = num(m[1]);
-  return Number.isFinite(c) && c > 0 ? c : null;
 }
 
 // ── Options for the calculator: every dose and every presentation the vademecum text names ──

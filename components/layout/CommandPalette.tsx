@@ -3,7 +3,7 @@ import { View, StyleSheet, Pressable, Modal, Platform, ScrollView } from 'react-
 import { Text, TextInput } from 'react-native-paper';
 import {
   Search, Home, PawPrint, Activity, Calendar, Heart, FlaskConical,
-  Package, BarChart3, Settings, Plus, Command, ArrowRight,
+  Package, BarChart3, Settings, Plus, ArrowRight,
 } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useTheme } from '../../contexts/ThemeContext';

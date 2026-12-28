@@ -69,35 +69,6 @@ export const PALETTES: Record<string, { light: AppColors; dark: AppColors; label
 
 export type PaletteKey = keyof typeof PALETTES;
 
-export const CATEGORY_COLORS: Record<string, string> = {
-  infectious: '#E53935',
-  parasitic: '#8E24AA',
-  degenerative: '#F57C00',
-  oncological: '#C62828',
-  nutritional: '#43A047',
-  autoimmune: '#1565C0',
-  traumatic: '#6D4C41',
-  congenital: '#00838F',
-  respiratory: '#26A69A',
-  gastrointestinal: '#7CB342',
-  dermatological: '#EC407A',
-  ocular: '#5C6BC0',
-  dental: '#78909C',
-  endocrine: '#AB47BC',
-  cardiovascular: '#E53935',
-  neurological: '#7E57C2',
-  musculoskeletal: '#8D6E63',
-  renal: '#0097A7',
-  reproductive: '#EC407A',
-};
-
-export const SEVERITY_COLORS = {
-  mild: '#43A047',
-  moderate: '#F57C00',
-  severe: '#E53935',
-  critical: '#B71C1C',
-};
-
 export const SEVERITY_LABELS = {
   mild: 'Leve',
   moderate: 'Moderado',

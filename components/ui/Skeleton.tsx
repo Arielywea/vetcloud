@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated, ViewStyle } from 'react-native';
+import { View, Animated, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../contexts/ThemeContext';
 import { RADIUS, ANIMATION } from '../../constants/tokens';
@@ -162,17 +162,6 @@ export function SkeletonCard({ style }: { style?: ViewStyle }) {
       </View>
       <VSkeleton height={12} />
       <VSkeleton width="80%" height={12} style={{ marginTop: 6 }} />
-    </View>
-  );
-}
-
-export function SkeletonStat({ style }: { style?: ViewStyle }) {
-  const { colors } = useTheme();
-  return (
-    <View style={[{ backgroundColor: colors.surface, borderRadius: RADIUS.lg, padding: 20, alignItems: 'center' }, style]}>
-      <VSkeleton width={48} height={48} borderRadius={RADIUS.md} style={{ marginBottom: 12 }} />
-      <VSkeleton width={60} height={24} style={{ marginBottom: 8 }} />
-      <VSkeleton width={80} height={12} />
     </View>
   );
 }

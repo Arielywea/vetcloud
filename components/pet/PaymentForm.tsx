@@ -4,7 +4,7 @@ import { Text } from 'react-native-paper';
 import { DollarSign, CreditCard, X, Banknote, ArrowRightLeft, Smartphone } from 'lucide-react-native';
 import { api } from '../../services/directus';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import VInput from '../../components/ui/Input';
 import VButton from '../../components/ui/Button';
 import { parseCLP } from '../../utils/parseNumber';

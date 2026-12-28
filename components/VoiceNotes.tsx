@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
 import VButton from './ui/Button';
 import DynamicIcon from './ui/DynamicIcon';
-import { Mic, MicOff, Play, Pause, Square, Wand2, X } from 'lucide-react-native';
+import { MicOff } from 'lucide-react-native';
 import { parseToSoap } from '../utils/soapParser';
 import { useTheme } from '../contexts/ThemeContext';
 import { SPACING, RADIUS, TYPOGRAPHY } from '../constants/tokens';
@@ -192,7 +192,6 @@ export default function VoiceNotes({ onTranscription, onSoapParsed }: VoiceNotes
 
 const styles = StyleSheet.create({
   container: { marginVertical: SPACING.sm, padding: SPACING.md, borderRadius: RADIUS.lg, borderWidth: 1 },
-  unsupported: { alignItems: 'center', padding: SPACING.lg },
   unsupportedText: { marginTop: SPACING.sm, fontSize: TYPOGRAPHY.sizes.sm, textAlign: 'center' },
   controls: { alignItems: 'center' },
   recordButton: { borderRadius: 2, paddingHorizontal: 24 },

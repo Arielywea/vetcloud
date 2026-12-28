@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated, Dimensions } from 'react-native';
+import { View, StyleSheet, Animated } from 'react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { SPACING, RADIUS } from '../../constants/tokens';
 
@@ -36,7 +36,6 @@ function SkeletonBlock({ width, height, style }: { width: number | string; heigh
 
 export default function SkeletonLoader({ variant = 'full' }: SkeletonLoaderProps) {
   const { colors } = useTheme();
-  const screenWidth = Dimensions.get('window').width;
 
   if (variant === 'header') {
     return (

@@ -4,7 +4,6 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import { APPOINTMENT_TYPE_COLORS } from '../../constants/colors';
 import SkeletonLoader from './SkeletonLoader';
-import EmptyState from './EmptyState';
 
 interface EnrichedAppointment {
   id: string;
@@ -124,7 +123,7 @@ export default function MonthView({
               {/* Appointment dots */}
               {dayAppts.length > 0 && (
                 <View style={styles.dotsRow}>
-                  {dayAppts.slice(0, 3).map((appt, j) => (
+                  {dayAppts.slice(0, 3).map((appt) => (
                     <View
                       key={appt.id}
                       style={[

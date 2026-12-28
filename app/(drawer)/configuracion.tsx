@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView, StyleSheet, TouchableOpacity, Switch } from 'react-native';
 import { Text } from 'react-native-paper';
-import { User, Palette, Bell, Shield, Check, AlertCircle, Eye, EyeOff, Sun, Moon, Building2, Download } from 'lucide-react-native';
+import { Check, AlertCircle, Eye, EyeOff, Sun, Moon, Building2, Download } from 'lucide-react-native';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../contexts/ThemeContext';
 import PageHeader from '../../components/ui/PageHeader';
@@ -226,7 +226,7 @@ export default function ConfiguracionScreen() {
           ['Recordatorios por correo', notiEmail, setNotiEmail, 'notification_email_reminders'],
           ['Citas próximas', notiCitas, setNotiCitas, 'notification_upcoming_appointments'],
           ['Notificaciones push', notiPush, setNotiPush, 'notification_push'],
-        ] as const).map(([label, value, setter, field], i, all) => (
+        ] as const).map(([label, value, setter, field]) => (
           <View key={field} style={[styles.notiRow]}>
             <Text style={[styles.notiLabel, { color: colors.text }]}>{label}</Text>
             <Switch
@@ -310,8 +310,6 @@ export default function ConfiguracionScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: SPACING.xl, paddingBottom: SPACING['4xl'], maxWidth: 720, width: '100%', alignSelf: 'center' },
-  header: { marginBottom: SPACING.xl },
-  title: { fontSize: TYPOGRAPHY.sizes['2xl'], fontWeight: TYPOGRAPHY.weights.bold },
   card: { marginBottom: SPACING.md, borderRadius: RADIUS.lg },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, marginBottom: SPACING.md },
   cardTitle: { fontSize: 24, fontWeight: '600' },

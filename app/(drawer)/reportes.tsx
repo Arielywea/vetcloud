@@ -1,13 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { Text } from 'react-native-paper';
-import { BarChart3, PawPrint, Calendar, Package } from 'lucide-react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import PageHeader from '../../components/ui/PageHeader';
-import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
-import { TEXT_ON_PRIMARY, RECORD_TYPE_COLORS } from '../../constants/colors';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
+import { RECORD_TYPE_COLORS } from '../../constants/colors';
 import VCard from '../../components/ui/Card';
-import VStatCard from '../../components/ui/StatCard';
 import VRefreshControl from '../../components/ui/VRefreshControl';
 import { api } from '../../services/directus';
 import { useRefreshOn } from '../../hooks/useDirectus';
@@ -90,12 +88,6 @@ export default function ReportesScreen() {
     { label: `Citas atendidas de ${month?.appointments.total ?? 0}`, value: String(month?.appointments.completed ?? 0) },
     { label: 'Fichas clínicas del mes', value: String(month?.records ?? 0) },
     { label: 'Pacientes en total', value: String(month?.patients ?? dashboardStats?.totalPets ?? 0) },
-  ];
-  const stats = [
-    { label: 'Pacientes', value: String(dashboardStats?.totalPets ?? 0), icon: <PawPrint size={20} color={TEXT_ON_PRIMARY.light.default} />, color: colors.info },
-    { label: 'Citas (Hoy)', value: String(dashboardStats?.todayAppointments ?? 0), icon: <Calendar size={20} color={TEXT_ON_PRIMARY.light.default} />, color: colors.success },
-    { label: 'Fichas', value: String(dashboardStats?.totalRecords ?? 0), icon: <Package size={20} color={TEXT_ON_PRIMARY.light.default} />, color: colors.warning },
-    { label: 'Stock bajo', value: String(dashboardStats?.lowStockAlerts ?? 0), icon: <BarChart3 size={20} color={TEXT_ON_PRIMARY.light.default} />, color: colors.error },
   ];
 
   // At least 1: an all-zero week must not divide by zero
@@ -182,9 +174,6 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   loadingContainer: { alignItems: 'center', justifyContent: 'center' },
   content: { padding: SPACING.xl, paddingBottom: SPACING['4xl'] },
-  header: { marginBottom: SPACING.xl },
-  title: { fontSize: TYPOGRAPHY.sizes['2xl'], fontWeight: TYPOGRAPHY.weights.bold },
-  subtitle: { fontSize: TYPOGRAPHY.sizes.md, marginTop: SPACING.sm },
   ledger: { padding: SPACING.xl, marginBottom: SPACING.xl },
   ledgerRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: SPACING['3xl'], rowGap: SPACING.lg, marginTop: SPACING.md },
   ledgerItem: { minWidth: 160 },
@@ -192,22 +181,7 @@ const styles = StyleSheet.create({
   ledgerLabel: { fontSize: TYPOGRAPHY.sizes.sm, marginTop: 2 },
   emptyWeek: { fontSize: TYPOGRAPHY.sizes.base, paddingVertical: SPACING.lg },
   cardTitleDisplay: { fontSize: 24, fontWeight: '600', marginBottom: SPACING.md },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: SPACING.lg,
-    marginBottom: SPACING.xl,
-  },
-  statWrapper: { width: '47%' },
-  statIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: RADIUS.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   card: { marginBottom: SPACING.xl },
-  cardTitle: { fontSize: TYPOGRAPHY.sizes.base, fontWeight: TYPOGRAPHY.weights.semibold, marginBottom: SPACING.xl },
   chart: {
     flexDirection: 'row',
     justifyContent: 'space-between',

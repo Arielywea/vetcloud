@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTheme } from '../../contexts/ThemeContext';
 import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
-import { APPOINTMENT_TYPE_COLORS, APPOINTMENT_STATUS_LIST } from '../../constants/colors';
+import { APPOINTMENT_STATUS_LIST } from '../../constants/colors';
 
 interface Filters {
   veterinarian: string;
@@ -17,8 +17,6 @@ interface AgendaSidebarProps {
   filters: Filters;
   onFilterChange: (filters: Filters) => void;
   veterinarians: string[];
-  appointmentTypes: string[];
-  statuses: string[];
   /** Rendered at the end of the scroll so the day summary never squeezes the filters */
   children?: React.ReactNode;
 }
@@ -46,8 +44,6 @@ export default function AgendaSidebar({
   filters,
   onFilterChange,
   veterinarians,
-  appointmentTypes,
-  statuses,
   children,
 }: AgendaSidebarProps) {
   const { colors, onPrimaryText } = useTheme();

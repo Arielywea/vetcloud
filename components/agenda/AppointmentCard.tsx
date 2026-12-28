@@ -3,7 +3,7 @@ import { View, StyleSheet, Text, TouchableOpacity, Image, Animated, Platform } f
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import type { DragOrigin } from './useDragDrop';
 import { HOUR_HEIGHT } from './TimeGrid';
-import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
+import { RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import { APPOINTMENT_TYPE_COLORS, APPOINTMENT_STATUS_COLORS } from '../../constants/colors';
 import { useTheme } from '../../contexts/ThemeContext';
 import { formatTimeRange } from '../../utils/format';
@@ -166,7 +166,7 @@ function AppointmentCard({
 
   const longPress = Gesture.LongPress()
     .minDuration(500)
-    .onStart((e) => {
+    .onStart(() => {
       isDragActive.current = true;
       onDragStart?.(appointment.id, appointment, { dayIndex, colWidth: dayColumnWidth, top });
       Animated.spring(scale, { toValue: 1.03, ...SPRING }).start();
@@ -355,9 +355,6 @@ const styles = StyleSheet.create({
     height: 28,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  photoEmoji: {
-    fontSize: TYPOGRAPHY.sizes.md,
   },
   info: {
     flex: 1,

@@ -90,10 +90,6 @@
       "destination": "/api"
     },
     {
-      "source": "/files",
-      "destination": "/api"
-    },
-    {
       "source": "/assistant",
       "destination": "/api"
     },

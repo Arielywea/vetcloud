@@ -8,10 +8,6 @@ export function toLocalDateKey(date: Date): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-export function toLocalDateKeyFromString(dateStr: string): string {
-  return toLocalDateKey(new Date(dateStr));
-}
-
 /** "YYYY-MM-DD HH:mm" in local time, for datetime text inputs. */
 export function toLocalDateTimeInput(date: Date = new Date()): string {
   return `${toLocalDateKey(date)} ${pad(date.getHours())}:${pad(date.getMinutes())}`;

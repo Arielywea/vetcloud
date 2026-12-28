@@ -1,13 +1,10 @@
 import React from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Text } from 'react-native-paper';
-import { ArrowRight, Dog, Cat, PawPrint } from 'lucide-react-native';
-import { useRouter } from 'expo-router';
 import { useTheme } from '../../contexts/ThemeContext';
 import VAvatar from '../ui/Avatar';
 import DisplayText from '../ui/DisplayText';
 import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS } from '../../constants/tokens';
-import AvalonIcon from '../icons/AvalonIcon';
 
 interface Patient {
   id: string;
@@ -25,16 +22,8 @@ interface PatientListProps {
 }
 
 export default function PatientList({ patients = [], onViewAll, onPatientPress }: PatientListProps) {
-  const router = useRouter();
   const { colors } = useTheme();
 
-  const getSpeciesIcon = (species: string) => {
-    switch (species.toLowerCase()) {
-      case 'canino': return <Dog size={20} color={colors.accent} />;
-      case 'felino': return <Cat size={20} color={colors.accent} />;
-      default: return <PawPrint size={20} color={colors.accent} />;
-    }
-  };
 
   return (
     <View style={[styles.card, { backgroundColor: colors.surface }, SHADOWS.xs]}>
@@ -54,7 +43,7 @@ export default function PatientList({ patients = [], onViewAll, onPatientPress }
           <Text style={[styles.emptyText, { color: colors.textLight }]}>Sin pacientes registrados</Text>
         </View>
       ) : (
-        patients.map((patient, idx) => (
+        patients.map((patient) => (
           <TouchableOpacity
             key={patient.id}
             onPress={() => onPatientPress?.(patient.id)}
@@ -105,13 +94,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: SPACING.md,
     gap: SPACING.md,
-  },
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: RADIUS.full,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   patientInfo: {
     flex: 1,

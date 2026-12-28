@@ -100,12 +100,3 @@ export function parseToSoap(text: string): SoapNote {
     plan: plan.join(' ').trim(),
   };
 }
-
-export function formatSoapForDisplay(soap: SoapNote): string {
-  const sections: string[] = [];
-  if (soap.subjective) sections.push(`S: ${soap.subjective}`);
-  if (soap.objective) sections.push(`O: ${soap.objective}`);
-  if (soap.assessment) sections.push(`A: ${soap.assessment}`);
-  if (soap.plan) sections.push(`P: ${soap.plan}`);
-  return sections.join('\n\n');
-}

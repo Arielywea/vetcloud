@@ -1,14 +1,12 @@
 import React, { useMemo, useEffect, useRef, useState, useCallback } from 'react';
 import { View, ScrollView, StyleSheet, Pressable, Image, ImageStyle, useWindowDimensions } from 'react-native';
 import { Text } from 'react-native-paper';
-import { Calendar, CheckCircle, User, CalendarDays, ChevronRight, Users, AlertTriangle } from 'lucide-react-native';
+import { Calendar, CheckCircle, User, AlertTriangle } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useAuth } from '../../hooks/useAuth';
 import { usePets, useAppointments, useInventory, useRefreshOn } from '../../hooks/useDirectus';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY, ANIMATION, BREAKPOINTS, alpha } from '../../constants/tokens';
-import AvalonIcon from '../../components/icons/AvalonIcon';
-import CrestStar from '../../components/icons/CrestStar';
+import { SPACING, RADIUS, TYPOGRAPHY, BREAKPOINTS, alpha } from '../../constants/tokens';
 import DisplayText from '../../components/ui/DisplayText';
 import TodayTable from '../../components/dashboard/TodayTable';
 import PatientList from '../../components/dashboard/PatientList';
@@ -298,7 +296,6 @@ export default function DashboardScreen() {
             days={weekly.days}
             summary={weekly.summary}
             pacientesNuevos={newPetsThisMonth}
-            hospitalizados={dash.activeHospitalizations}
             loading={statsLoading}
           />
         </View>

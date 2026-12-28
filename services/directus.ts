@@ -308,19 +308,6 @@ export interface Prescription {
   created_at: string;
 }
 
-export interface DirectusMedicalRecord {
-  id: string;
-  pet_id: DirectusPet | string;
-  disease_id: DirectusDisease | string;
-  date: string;
-  veterinarian: string;
-  symptoms: string[];
-  diagnosis: string;
-  treatment: string;
-  notes: string;
-  created_at: string;
-}
-
 export interface DirectusNote {
   id: string;
   title: string;
@@ -672,10 +659,6 @@ export const api = {
     update: (id: string, data: any) => apiPatch(`/items/pets/${id}`, data),
     delete: (id: string) => apiDelete(`/items/pets/${id}`),
   },
-  medicalRecords: {
-    list: (petId?: string) => apiGet('/items/medical_records', petId ? { pet_id: petId } : undefined),
-    create: (data: any) => apiPost('/items/medical_records', data),
-  },
   notices: {
     /** Syncs the rules with the current data, then returns the open notices */
     list: (): Promise<ClinicNotice[]> => apiGet('/items/notices'),
@@ -797,11 +780,3 @@ export const api = {
     diagnoses: () => apiGet('/stats/diagnoses') as Promise<Array<{ disease_id: string; count: number; last_seen: string }>>,
   },
 };
-
-export function getFileUrl(fileId: string): string {
-  return `${API_URL}/uploads/${fileId}`;
-}
-
-export function getThumbnailUrl(fileId: string, width: number = 200, height: number = 200): string {
-  return `${API_URL}/assets/${fileId}?width=${width}&height=${height}&fit=cover`;
-}

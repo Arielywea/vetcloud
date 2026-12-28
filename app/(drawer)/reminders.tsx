@@ -7,7 +7,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import PageHeader from '../../components/ui/PageHeader';
 import { usePets } from '../../hooks/useDirectus';
 import { Reminder } from '../../services/directus';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import VCard from '../../components/ui/Card';
 import VButton from '../../components/ui/Button';
 import VBadge from '../../components/ui/Badge';
@@ -219,10 +219,8 @@ export default function RemindersScreen() {
 const styles = StyleSheet.create({
   pageHeaderWrap: { paddingHorizontal: SPACING.lg, paddingTop: SPACING.xl },
   container: { flex: 1, padding: SPACING.lg },
-  actions: { flexDirection: 'row', gap: SPACING.sm, marginBottom: SPACING.md },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: SPACING.lg },
   filterChip: { paddingVertical: SPACING.xs, paddingHorizontal: SPACING.md, borderRadius: RADIUS.md, borderWidth: 1 },
-  loadingText: { textAlign: 'center', marginTop: 40 },
   card: { marginBottom: SPACING.md },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, marginBottom: SPACING.sm },
   typeIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },

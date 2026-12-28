@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet, TextInput as RNTextInput, TouchableOpacity } from 'react-native';
 import { Text, Modal, Portal, Menu } from 'react-native-paper';
-import { Package, AlertTriangle, Pencil, Trash2, Plus, X } from 'lucide-react-native';
+import { Package, AlertTriangle, Pencil, Trash2, Plus } from 'lucide-react-native';
 import { useInventory } from '../../hooks/useDirectus';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY, FAB } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import { parseLocaleNumber } from '../../utils/parseNumber';
 import VCard from '../../components/ui/Card';
 import VButton from '../../components/ui/Button';
@@ -24,7 +24,7 @@ const CATEGORY_OPTIONS = [
 const UNIT_OPTIONS = ['unidades', 'ml', 'mg', 'cajas', 'frascos', 'ampollas', 'tubos'];
 
 export default function InventarioScreen() {
-  const { colors, onPrimaryText, onAccentText } = useTheme();
+  const { colors, onAccentText } = useTheme();
   const { items, lowStockItems, loading, addItem, updateItem, removeItem, refresh } = useInventory();
   const [refreshing, setRefreshing] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -209,13 +209,9 @@ export default function InventarioScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  alertCard: { flexDirection: 'row', alignItems: 'center', gap: 8, margin: SPACING.lg, padding: SPACING.md, borderRadius: RADIUS.lg, borderWidth: 1 },
-  alertText: { fontWeight: TYPOGRAPHY.weights.semibold, fontSize: TYPOGRAPHY.sizes.sm },
   listContent: { padding: SPACING.lg, paddingBottom: 80 },
-  emptyText: { textAlign: 'center', marginTop: 40 },
   itemCard: { marginBottom: SPACING.md, borderRadius: RADIUS.lg },
   itemRow: { flexDirection: 'row', alignItems: 'center' },
-  itemIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   itemInfo: { flex: 1 },
   itemName: { fontWeight: TYPOGRAPHY.weights.bold },
   itemCategory: { fontSize: TYPOGRAPHY.sizes.xs, marginTop: 2 },
@@ -226,10 +222,7 @@ const styles = StyleSheet.create({
   stockFill: { height: 4, borderRadius: 2 },
   minStock: { fontSize: TYPOGRAPHY.sizes.xs, marginTop: 2 },
   itemActions: { flexDirection: 'row', gap: SPACING.md },
-  fab: { position: 'absolute', right: SPACING.lg, bottom: FAB.pageBottom, width: FAB.size, height: FAB.size, borderRadius: RADIUS.full, alignItems: 'center', justifyContent: 'center' },
-  modal: { padding: 24, margin: 20, borderRadius: RADIUS.lg, maxHeight: '85%' },
   dialogModal: { padding: 24, margin: 20, borderRadius: RADIUS.lg },
-  modalTitle: { fontWeight: TYPOGRAPHY.weights.bold, marginBottom: SPACING.lg },
   fieldLabel: { fontSize: TYPOGRAPHY.sizes.sm, fontWeight: TYPOGRAPHY.weights.semibold, marginBottom: SPACING.xs },
   input: { borderWidth: 1, borderRadius: RADIUS.md, padding: SPACING.md, marginBottom: SPACING.md, fontSize: TYPOGRAPHY.sizes.base },
   row: { flexDirection: 'row', gap: SPACING.md },

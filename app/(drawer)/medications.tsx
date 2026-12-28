@@ -8,7 +8,7 @@ import {
 import { useMedications } from '../../hooks/useDirectus';
 import { useTheme } from '../../contexts/ThemeContext';
 import PageHeader from '../../components/ui/PageHeader';
-import { SPACING, RADIUS, SHADOWS, TYPOGRAPHY } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import VEmptyState from '../../components/ui/EmptyState';
 import { SkeletonList } from '../../components/ui/Skeleton';
 import MedicationCard from '../../components/medications/MedicationCard';
@@ -141,8 +141,8 @@ export default function MedicationsScreen() {
         <FlatList
           data={filteredMedications}
           keyExtractor={(item) => String(item.id)}
-          renderItem={({ item, index }) => (
-            <MedicationCard medication={item} onPress={() => handlePress(item)} index={index} />
+          renderItem={({ item }) => (
+            <MedicationCard medication={item} onPress={() => handlePress(item)} />
           )}
           contentContainerStyle={styles.listContent}
           ListEmptyComponent={

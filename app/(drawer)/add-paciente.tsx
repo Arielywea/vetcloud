@@ -38,7 +38,7 @@ type Sex = 'macho' | 'hembra';
 export default function AddPacienteScreen() {
   const router = useRouter();
   const toast = useToast();
-  const { colors, onAccentText, onPrimaryText } = useTheme();
+  const { colors, onAccentText } = useTheme();
   const { isMobile } = useResponsive();
   const params = useLocalSearchParams<{ id?: string; owner_id?: string; prefillName?: string }>();
   const editId = typeof params.id === 'string' && params.id ? params.id : null;

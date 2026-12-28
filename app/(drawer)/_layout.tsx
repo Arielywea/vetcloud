@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Component, ReactNode } from 'react';
 import { Stack, usePathname } from 'expo-router';
-import { View, StyleSheet, Platform, TouchableOpacity, ScrollView, Pressable, useWindowDimensions } from 'react-native';
+import { View, StyleSheet, Platform, ScrollView, Pressable } from 'react-native';
 import { Text } from 'react-native-paper';
 import Sidebar from '../../components/layout/Sidebar';
 import TopBar from '../../components/layout/TopBar';
@@ -9,7 +9,7 @@ import VetAssistantWidget from '../../components/VetAssistantWidget';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useEscapeKey } from '../../hooks/useEscapeKey';
 import { useResponsive } from '../../hooks/useResponsive';
-import { SPACING, SHADOWS, FAB } from '../../constants/tokens';
+import { SHADOWS, FAB } from '../../constants/tokens';
 import { APP_COLORS } from '../../constants/colors';
 
 class ErrorBoundary extends Component<{ children: ReactNode; colors?: { text: string; textSecondary: string; error: string } }, { error: Error | null }> {
@@ -65,7 +65,6 @@ const SCREEN_TITLES: Record<string, string> = {
   '/avisos': 'Avisos',
   '/fluidoterapia': 'Fluidoterapia',
   '/dosis': 'Calculadora de dosis',
-  '/search': 'Búsqueda',
 };
 
 // Screens that draw their own DisplayText heading; the rest get it in the top bar
@@ -73,9 +72,9 @@ const SCREEN_TITLES: Record<string, string> = {
 const OWN_HEADING = new Set(['/', '/pacientes', '/add-paciente', '/hospitalizacion', '/laboratorio', '/reportes', '/configuracion', '/surgeries', '/inventario', '/diseases', '/add-disease', '/medications', '/notes', '/reminders', '/avisos', '/fluidoterapia', '/dosis']);
 
 export default function DrawerLayout() {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const pathname = usePathname();
-  const { isMobile, width } = useResponsive();
+  const { isMobile } = useResponsive();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useEscapeKey(sidebarOpen, () => setSidebarOpen(false));

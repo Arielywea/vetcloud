@@ -4,7 +4,7 @@ import { Text } from 'react-native-paper';
 import { User, Lock, AlertCircle, LogIn, Eye, EyeOff, Mail, Building, UserPlus, ArrowLeft, Check, Ticket } from 'lucide-react-native';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SPACING, RADIUS, TYPOGRAPHY, SHADOWS, alpha } from '../../constants/tokens';
+import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
 import DisplayText from '../../components/ui/DisplayText';
 import BeagleLogo from '../../components/BeagleLogo';
 import VInput from '../../components/ui/Input';
@@ -274,14 +274,6 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   taglineRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
-  logoCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: SPACING.lg,
-  },
   logoTitle: { fontSize: 36, fontWeight: '600', letterSpacing: 0.6, marginTop: SPACING.xs },
   logoSubtitle: { fontSize: TYPOGRAPHY.sizes.sm, letterSpacing: 0.3 },
   formSection: { flex: 1, paddingHorizontal: SPACING.lg, marginTop: -56, width: '100%', maxWidth: 440, alignSelf: 'center' },

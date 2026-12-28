@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { View, StyleSheet, TextInput, TextInputProps, ViewStyle, Animated } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -26,13 +26,11 @@ export default function VInput({
   ...props
 }: VInputProps) {
   const { colors } = useTheme();
-  const [isFocused, setIsFocused] = useState(false);
   const borderAnim = useRef(new Animated.Value(0)).current;
 
   // Callers' handlers run too (spreading them after ours used to replace ours and freeze the border)
   const onFocus: TextInputProps['onFocus'] = (e) => {
     onFocusProp?.(e);
-    setIsFocused(true);
     Animated.timing(borderAnim, {
       toValue: 1,
       duration: ANIMATION.fast,
@@ -42,7 +40,6 @@ export default function VInput({
 
   const onBlur: TextInputProps['onBlur'] = (e) => {
     onBlurProp?.(e);
-    setIsFocused(false);
     Animated.timing(borderAnim, {
       toValue: 0,
       duration: ANIMATION.normal,

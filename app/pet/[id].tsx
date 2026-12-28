@@ -9,7 +9,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../hooks/useAuth';
 import { calculateAge } from '../../utils/age';
 import { speciesLabel } from '../../utils/identity';
-import { SPACING, RADIUS, TYPOGRAPHY } from '../../constants/tokens';
+import { SPACING, TYPOGRAPHY } from '../../constants/tokens';
 import { SkeletonCard } from '../../components/ui/Skeleton';
 import ChartHeader from '../../components/pet/ChartHeader';
 import StatusStrip from '../../components/pet/StatusStrip';
@@ -35,7 +35,7 @@ import { downloadPdf } from '../../utils/downloadPdf';
 
 export default function PetDetailScreen() {
   const router = useRouter();
-  const { colors, onPrimaryText, onAccentText } = useTheme();
+  const { colors, onAccentText } = useTheme();
   const { user } = useAuth();
   const toast = useToast();
   const { id, consulta } = useLocalSearchParams<{ id: string; consulta?: string }>();
@@ -376,15 +376,7 @@ const styles = StyleSheet.create({
   side: { width: 420 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   loadingText: { textAlign: 'center', marginTop: 40 },
-  section: { marginHorizontal: 16, marginTop: 16 },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  sectionTitle: { fontSize: 24, fontWeight: '600' },
   actionBar: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: SPACING.sm, marginTop: SPACING.sm, marginBottom: SPACING.xl },
-  typeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-  typeBtn: { flex: 1, minWidth: 60 },
-  input: { marginBottom: 8 },
-  saveButton: { marginTop: 8 },
-  subTitle: { fontSize: TYPOGRAPHY.sizes.sm, fontWeight: TYPOGRAPHY.weights.bold, marginBottom: 8, marginTop: 12 },
   modalTitle: { fontWeight: TYPOGRAPHY.weights.bold, marginBottom: 16 },
   detailRow: { flexDirection: 'row', marginBottom: 8 },
   detailLabel: { minWidth: 80, fontSize: TYPOGRAPHY.sizes.sm },
@@ -400,8 +392,6 @@ const styles = StyleSheet.create({
   rxFieldHalf: { flex: 1 },
   rxFieldLabel: { fontSize: TYPOGRAPHY.sizes.sm, fontWeight: TYPOGRAPHY.weights.bold, marginBottom: 8 },
   rxSelectRow: { flexDirection: 'row', gap: 8 },
-  rxSelectBtn: { flex: 1 },
-  rxSelectLabel: { fontSize: TYPOGRAPHY.sizes.xs },
   rxInput: { marginBottom: 8 },
   rxBodyInput: { marginBottom: 12, minHeight: 200 },
   rxActionRow: { flexDirection: 'row', marginTop: 12 },
@@ -409,8 +399,4 @@ const styles = StyleSheet.create({
   emailHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
   emailWarning: { fontSize: TYPOGRAPHY.sizes.sm, marginBottom: SPACING.sm },
   emailPreviewCard: { marginBottom: 12, borderRadius: 2, borderWidth: 1, padding: 12 },
-  fileChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: RADIUS.sm, borderWidth: 1 },
-  fileThumb: { width: 32, height: 32, borderRadius: 4 },
-  fileUploadBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, paddingVertical: 8, borderRadius: RADIUS.sm, borderWidth: 1, borderStyle: 'dashed' },
-  fileUploadText: { fontSize: TYPOGRAPHY.sizes.sm, fontWeight: TYPOGRAPHY.weights.semibold },
 });
